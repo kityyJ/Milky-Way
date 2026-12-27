@@ -2,10 +2,11 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-import { SITE_URL, SITE_NAME, SITE_ALTERNATE_NAMES, SITE_DESCRIPTION } from '../config/site.mjs';
-const { pageTitle = 'JIA', description = SITE_DESCRIPTION, noindex = false } = Astro.props;
+import { SITE_URL, SITE_NAME, SITE_ALTERNATE_NAMES } from '../config/site.mjs';
+import home from '../data/home.json';
+const { pageTitle = home.name, description = home.description, noindex = false } = Astro.props;
 const isHome = Astro.url.pathname === '/';
-const title = isHome ? "𝗝𝗜𝗔'𝘀 𝗡𝗼𝗼𝗸" : `${pageTitle} · JIA`;
+const title = isHome ? home.title : `${pageTitle} · ${home.name}`;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -16,7 +17,7 @@ const structuredData = {
       url: SITE_URL + '/',
       name: SITE_NAME,
       alternateName: SITE_ALTERNATE_NAMES,
-      description: SITE_DESCRIPTION,
+      description: home.description,
       inLanguage: ['en', 'zh-CN']
     }] : []),
     {
@@ -49,7 +50,7 @@ const structuredDataJSON = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {!noindex && <script type="application/ld+json" set:html={structuredDataJSON} />}
-    <link rel="icon" type="image/svg+xml" href="https://img.c6c.top/logo1.1/logo-smooth.svg" />
+    <link rel="icon" type="image/svg+xml" href={home.icon} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Josefin+Sans&family=Pacifico&display=swap" as="style">

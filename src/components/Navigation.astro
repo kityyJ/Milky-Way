@@ -1,13 +1,14 @@
 ---
 import ThemeIcon from './ThemeIcon.astro';
+import home from '../data/home.json';
+const relOf = (url) => `${url.startsWith('https://github.com/') ? 'me ' : ''}noopener noreferrer`;
 ---
 <div class="navbar">
-  <div class="navbar__title"><a href="/">JIA</a></div>
+  <div class="navbar__title"><a href="/">{home.name}</a></div>
   <nav class="navbar__menu" aria-label="Main navigation">
-    <a href="/">Home</a>
-    <a href="/works/">Works</a>
-    <a href="/posts/">Posts</a>
-    <a href="https://github.com/kityyJ" target="_blank" rel="me noopener noreferrer">GitHub</a>
+    {home.nav.map((item) => [item.url.startsWith('/')
+      ? <a href={item.url}>{item.name}</a>
+      : <a href={item.url} target="_blank" rel={relOf(item.url)}>{item.name}</a>, ' '])}
     <ThemeIcon />
   </nav>
 </div>

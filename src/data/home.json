@@ -1,0 +1,68 @@
+{
+  "name": "JIA",
+  "title": "𝗝𝗜𝗔'𝘀 𝗡𝗼𝗼𝗸",
+  "tagline": "Daily Life & Lifestyle Sharing",
+  "description": "乐的（JIA）的个人主页与 JIA Blog 入口，分享日常记录、实用教程、数字工具、科技与开源项目。",
+  "icon": "https://img.c6c.top/logo1.1/logo-smooth.svg",
+  "about": [
+    "Welcome to my personal space on the web. I write about everyday life, things I have learned, and the digital tools and technology I enjoy exploring.",
+    "There is no single topic here. You will find practical guides, notes on devices and networking, open-source projects, games, AI tools, and moments from daily life."
+  ],
+  "button": {
+    "text": "Visit My Blog",
+    "url": "https://blog.jia.nz/"
+  },
+  "interests": [
+    "I enjoy keeping useful notes, sharing what works, and turning everyday discoveries into practical references for others."
+  ],
+  "nav": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "Works",
+      "url": "/works/"
+    },
+    {
+      "name": "Posts",
+      "url": "/posts/"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/kityyJ"
+    }
+  ],
+  "works": [
+    {
+      "tag": "Open-source tool",
+      "title": "Cook Speed DNS",
+      "text": "Aggregates Cloudflare IPv4 candidates, groups them by China Telecom, Unicom, and Mobile, and provides TXT and JSON data.",
+      "links": [
+        {
+          "name": "View on GitHub →",
+          "url": "https://github.com/kityyJ/cook-speed-dns"
+        },
+        {
+          "name": "Open project demo →",
+          "url": "https://kityyj.github.io/cook-speed-dns/"
+        }
+      ]
+    },
+    {
+      "tag": "Personal blog",
+      "title": "JIA BLOG",
+      "text": "A personal blog for daily life, practical experience, digital tools, and technology notes.",
+      "links": [
+        {
+          "name": "Visit JIA BLOG →",
+          "url": "https://www.jia.nz/"
+        },
+        {
+          "name": "About the blog →",
+          "url": "https://www.jia.nz/site/about/"
+        }
+      ]
+    }
+  ]
+}
